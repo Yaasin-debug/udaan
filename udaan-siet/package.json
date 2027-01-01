@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "next dev apps/web",
     "build": "prisma generate && next build apps/web",
+    "start": "next start apps/web",
     "sync": "tsx services/ingestion/run.ts",
     "test": "vitest run"
   },

@@ -1,0 +1,16 @@
+erDiagram
+  User ||--o| Profile : has
+  User ||--o| Organization : owns
+  Organization ||--o{ Opportunity : posts
+  State ||--o{ District : contains
+  District ||--o{ Pincode : contains
+  Opportunity }o--|| State : in
+  Opportunity }o--o| District : in
+  Opportunity ||--o{ OpportunitySkill : needs
+  Skill ||--o{ OpportunitySkill : tagged
+  User ||--o{ Application : submits
+  Opportunity ||--o{ Application : receives
+  User ||--o{ SavedOpportunity : bookmarks
+  Opportunity ||--o{ Report : flagged_by
+  DataSource ||--o{ Opportunity : supplies
+  DataSource ||--o{ SyncLog : logs

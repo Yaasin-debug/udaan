@@ -1,0 +1,57 @@
+generator client { provider = "prisma-client-js"  previewFeatures = ["postgresqlExtensions", "fullTextSearch"] }
+datasource db { provider = "postgresql"  url = env("DATABASE_URL")  extensions = [postgis, pg_trgm] }
+
+enum Role { YOUTH ORGANIZATION ADMIN }
+enum OppType { INTERNSHIP APPRENTICESHIP TRAINING COURSE SCHEME }
+enum Mode { ONLINE OFFLINE HYBRID }
+enum Verification { UNVERIFIED PENDING VERIFIED REJECTED }
+enum FeeFlag { NONE SUSPECTED CONFIRMED }
+enum AppStatus { APPLIED SHORTLISTED REJECTED SELECTED }
+enum SyncStatus { OK FAILED PARTIAL FALLBACK_SAMPLE }
+
+model User { id String @id @default(cuid()) email String? @unique phone String? @unique passwordHash String? role Role @default(YOUTH)
+  consentAt DateTime? createdAt DateTime @default(now()) deletedAt DateTime?
+  profile Profile? organization Organization? applications Application[] saved SavedOpportunity[] notifications Notification[] reports Report[] }
+model Profile { id String @id @default(cuid()) userId String @unique user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  fullName String education String? languages String[] interests String[] budgetMax Int? stateId Int? districtCode Int? pincode String?
+  isWoman Boolean @default(false) isPwd Boolean @default(false) isRural Boolean @default(false) category String?
+  resumeUrl String? skills ProfileSkill[] }
+model Organization { id String @id @default(cuid()) userId String @unique user User @relation(fields:[userId],references:[id])
+  name String type String regNumber String? docsUrl String[] logoUrl String? verification Verification @default(PENDING)
+  opportunities Opportunity[] }
+model Category { id Int @id @default(autoincrement()) name String @unique opportunities Opportunity[] }
+model Skill { id Int @id @default(autoincrement()) name String @unique opps OpportunitySkill[] profiles ProfileSkill[] }
+model ProfileSkill { profileId String skillId Int profile Profile @relation(fields:[profileId],references:[id]) skill Skill @relation(fields:[skillId],references:[id]) @@id([profileId,skillId]) }
+model State { id Int @id lgdCode Int @unique name String @unique isUT Boolean @default(false) districts District[] opportunities Opportunity[] }
+model District { id Int @id @default(autoincrement()) lgdCode Int @unique name String stateId Int state State @relation(fields:[stateId],references:[id])
+  lat Float? lng Float? opportunities Opportunity[] pincodes Pincode[] @@index([stateId]) }
+model Pincode { pincode String @id districtId Int district District @relation(fields:[districtId],references:[id]) lat Float? lng Float? }
+
+model Opportunity {
+  id String @id @default(cuid()) title String description String type OppType mode Mode categoryId Int? category Category? @relation(fields:[categoryId],references:[id])
+  orgId String? org Organization? @relation(fields:[orgId],references:[id])
+  stateId Int? state State? @relation(fields:[stateId],references:[id]) districtId Int? district District? @relation(fields:[districtId],references:[id])
+  lat Float? lng Float? /// mirrored into PostGIS geography via migration SQL (see docs/postgis.sql)
+  durationWeeks Int? cost Int @default(0) stipend Int @default(0) language String[] eligibility String? educationLevel String?
+  womenFocus Boolean @default(false) pwdFriendly Boolean @default(false) ruralFriendly Boolean @default(false)
+  verification Verification @default(UNVERIFIED) feeFlag FeeFlag @default(NONE) scamRisk Int @default(0)
+  sourceId Int? source DataSource? @relation(fields:[sourceId],references:[id]) sourceUrl String? externalId String? isSample Boolean @default(false)
+  dedupeHash String @unique lastVerifiedAt DateTime? createdAt DateTime @default(now())
+  skills OpportunitySkill[] applications Application[] saved SavedOpportunity[] reports Report[]
+  @@index([stateId]) @@index([districtId]) @@index([type]) @@index([mode]) @@index([cost]) @@index([stipend])
+}
+model OpportunitySkill { oppId String skillId Int opp Opportunity @relation(fields:[oppId],references:[id]) skill Skill @relation(fields:[skillId],references:[id]) @@id([oppId,skillId]) }
+model Application { id String @id @default(cuid()) userId String oppId String status AppStatus @default(APPLIED) createdAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id]) opp Opportunity @relation(fields:[oppId],references:[id]) @@unique([userId,oppId]) }
+model SavedOpportunity { userId String oppId String user User @relation(fields:[userId],references:[id]) opp Opportunity @relation(fields:[oppId],references:[id]) @@id([userId,oppId]) }
+model TrainingProgram { id Int @id @default(autoincrement()) name String provider String stateId Int? districtId Int? lat Float? lng Float? certification String? officialUrl String? }
+model Scheme { id Int @id @default(autoincrement()) name String body String eligibility String documents String[] certification String? officialUrl String }
+model Mentor { id Int @id @default(autoincrement()) name String field String languages String[] bio String? }
+model SuccessStory { id Int @id @default(autoincrement()) name String story String stateId Int? }
+model Report { id String @id @default(cuid()) oppId String userId String? reason String status String @default("OPEN") createdAt DateTime @default(now())
+  opp Opportunity @relation(fields:[oppId],references:[id]) user User? @relation(fields:[userId],references:[id]) }
+model Notification { id String @id @default(cuid()) userId String channel String message String sentAt DateTime? user User @relation(fields:[userId],references:[id]) }
+model AuditLog { id String @id @default(cuid()) actorId String? action String entity String detail Json? createdAt DateTime @default(now()) }
+model DataSource { id Int @id @default(autoincrement()) name String @unique url String license String? lastSyncedAt DateTime? status SyncStatus @default(OK)
+  opportunities Opportunity[] logs SyncLog[] }
+model SyncLog { id Int @id @default(autoincrement()) sourceId Int source DataSource @relation(fields:[sourceId],references:[id]) startedAt DateTime @default(now()) inserted Int @default(0) updated Int @default(0) skipped Int @default(0) status SyncStatus message String? }

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Udaan SIET – Youth Skill Development and Internship Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Sans+Kannada:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#14183a;--mut:#4d5373;--card:#f4f5fc;--line:#d9dcf0;--btn:#1E2A78;--btnfg:#fff;--sf:#FF9933;--ok:#0b6b3b;--bad:#b3261e;--tile:rgba(255,255,255,.14);font-size:100%}
+body.dark{--bg:#0d112e;--fg:#eceefc;--mut:#b3b9de;--card:#171c47;--line:#2c3274;--btn:#4757e0}
+body.hc{--bg:#000;--fg:#fff;--mut:#fff;--card:#000;--line:#fff;--btn:#ffea00;--btnfg:#000;--ok:#7dff9b;--bad:#ff8a80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.6 'Noto Sans','Noto Sans Devanagari','Noto Sans Kannada',system-ui,sans-serif}
+a{color:inherit}button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sf);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px;z-index:99}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;font-size:1.15rem}
+.links{display:flex;gap:14px;flex:1;overflow-x:auto}.links a{text-decoration:none;white-space:nowrap;font-weight:600}
+.ctl{display:flex;gap:6px;align-items:center}
+.ctl button,.ctl select{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 9px;cursor:pointer}
+.warn{background:var(--sf);color:#14183a;text-align:center;padding:8px 16px;font-weight:600}
+.hero{background:#1E2A78;color:#fff;padding:48px 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+h1{font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.12;margin:0 0 14px;font-weight:800}
+h2{font-size:1.7rem;margin:0 0 6px}h3{margin:0 0 6px;font-size:1.05rem}
+.sf{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
+.sf input,.sf select{flex:1 1 160px;padding:11px;border-radius:10px;border:0;background:#fff;color:#14183a}
+.btn{background:var(--btn);color:var(--btnfg);border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.sf2{background:var(--sf);color:#14183a}.btn.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid currentColor;background:transparent;border-radius:99px;padding:4px 14px;cursor:pointer;color:inherit}
+.chip[aria-pressed=true]{background:var(--sf);color:#14183a;border-color:var(--sf);font-weight:700}
+.map{display:grid;grid-template-columns:repeat(9,1fr);grid-auto-rows:minmax(34px,1fr);gap:4px}
+.tile{border:0;border-radius:8px;background:color-mix(in srgb,var(--sf) calc(var(--i)*100%),var(--tile));color:#fff;font-size:.78rem;font-weight:700;cursor:pointer;min-height:34px}
+.tile.hot{color:#14183a}.tile.on{outline:3px solid #fff}
+.sec{padding:48px 0}.alt{background:var(--card)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;padding:28px 0}
+.stat b{display:block;font-size:2rem;font-weight:800}.stat span{color:var(--mut)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.bar select{padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.alt .card{background:var(--bg)}
+.m{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mut);font-size:.9rem;margin:0}
+.b{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 10px;font-size:.8rem;margin:0 4px 4px 0}
+.b.ok{color:var(--ok);border-color:var(--ok)}.b.bad{color:var(--bad);border-color:var(--bad)}
+.row{display:flex;gap:8px;margin-top:auto}
+.sk{height:150px;border-radius:16px;background:linear-gradient(90deg,var(--card),var(--line),var(--card));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.9rem}
+.f input,.f select,.f textarea{padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#rv{background:#fff;color:#111;padding:24px;border-radius:8px;border:1px solid var(--line);min-height:300px}
+#rv.t2{border-left:10px solid #1E2A78;font-family:Georgia,serif}#rv h4{margin:12px 0 2px;color:#1E2A78}
+dialog{max-width:560px;width:92%;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+footer{background:#14183a;color:#dfe2f7;padding:28px 0}footer button{background:none;border:0;text-decoration:underline;cursor:pointer;color:inherit;margin-right:14px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#14183a;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:50}
+@media(max-width:800px){.hero .wrap,.two{grid-template-columns:1fr}}
+@media print{body>*:not(main),main>*:not(#resume),#resume .noprint{display:none!important}#resume{padding:0}#rv{border:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#finder">Skip to listings</a>
+<nav><div class="wrap">
+<a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#1E2A78"/><path d="M6 21 26 8l-5 17-5-6-4 4 1-6z" fill="#FF9933"/></svg>Udaan SIET</a>
+<div class="links"><a href="#finder" data-i="nf">Find opportunities</a><a href="#schemes" data-i="ns">Schemes</a><a href="#foryou" data-i="nu">For you</a><a href="#resume" data-i="nr">Resume</a><a href="#about" data-i="na">About</a></div>
+<div class="ctl">
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select>
+<button id="tm" aria-label="Smaller text">A−</button><button id="tp" aria-label="Larger text">A+</button>
+<button id="hc" aria-pressed="false">Contrast</button><button id="dk" aria-pressed="false">Dark</button>
+</div></div></nav>
+<div class="warn" role="note" data-i="warn">Never pay money for a job. Genuine opportunities for youth are free.</div>
+<main id="home">
+<section class="hero"><div class="wrap">
+<div>
+<h1 data-i="h1">Find a skill, an internship, a first step – near you. Free.</h1>
+<p>Official schemes and open listings from across India in one place, built for low-end phones and slow networks.</p>
+<form class="sf" id="sf" role="search">
+<input id="q" aria-label="Search skill, district or pincode" data-ph="ph" placeholder="Skill, district or pincode">
+<select id="st" aria-label="State"></select>
+<button class="btn sf2" data-i="go">Search</button>
+<button type="button" class="btn ghost" id="near" data-i="near">Near me</button>
+<button type="button" class="btn ghost" id="mic" aria-label="Voice search">🎤</button>
+</form>
+<div class="chips" id="chips" role="group" aria-label="Quick filters"></div>
+</div>
+<div><div class="map" id="map" role="group" aria-label="India map by state and union territory"></div>
+<p style="font-size:.85rem;margin:8px 0 0">Select a state. Brighter tiles have more matching listings.</p></div>
+</div></section>
+
+<div class="wrap stats" id="stats" aria-live="polite"></div>
+
+<section class="sec" id="finder"><div class="wrap">
+<h2>Opportunity finder</h2>
+<p class="m"><span id="cnt"></span></p>
+<div class="bar">
+<select id="ty" aria-label="Type"><option value="">All types</option></select>
+<select id="mo" aria-label="Mode"><option value="">Any mode</option><option value="ONLINE">Online</option><option value="OFFLINE">In person</option><option value="HYBRID">Hybrid</option></select>
+<select id="so" aria-label="Sort"><option value="new">Recently verified</option><option value="stip">Highest stipend</option><option value="near">Nearest to me</option></select>
+</div>
+<div class="grid" id="list"></div>
+<p><button class="btn" id="more">Show more</button></p>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>How it works</h2>
+<div class="grid">
+<div class="card"><h3>1. Tell us where and what</h3><p>Pick your state, a skill or a pincode. Use “Near me” if you allow location.</p></div>
+<div class="card"><h3>2. Check it is safe</h3><p>Every card shows its official source, when it was last verified and a scam-risk signal.</p></div>
+<div class="card"><h3>3. Apply on the official page</h3><p>We send you to the government or organisation page. You never pay us.</p></div>
+</div></div></section>
+
+<section class="sec" id="schemes"><div class="wrap">
+<h2>Skill training and schemes</h2>
+<p class="m">Rules change. Always confirm eligibility on the official page.</p>
+<div class="grid" id="sch"></div>
+</div></section>
+
+<section class="sec alt" id="foryou"><div class="wrap">
+<h2>Matches for you</h2>
+<p class="m">Rule-based scoring on this device. Nothing is sent anywhere.</p>
+<form class="f" id="rf">
+<label>Education<select id="ed"><option>Class 8–10</option><option>Class 12</option><option>ITI or diploma</option><option>Degree</option></select></label>
+<label>Skills you have (comma separated)<input id="sk" placeholder="typing, excel"></label>
+<label>Interest<select id="in"></select></label>
+<label>Your state<select id="rs"></select></label>
+<label><span>Free only</span><input type="checkbox" id="fr" checked></label>
+<button class="btn" style="align-self:end">Find my matches</button>
+</form>
+<div id="rr" style="margin-top:18px"></div>
+</div></section>
+
+<section class="sec" id="resume"><div class="wrap">
+<h2>Resume builder</h2>
+<div class="two">
+<form class="f noprint" id="cf" style="grid-template-columns:1fr">
+<label>Full name<input id="rn"></label><label>Phone and email<input id="rc"></label>
+<label>Education<input id="re"></label><label>Skills<input id="rk"></label>
+<label>Projects or experience<textarea id="rx" rows="4"></textarea></label>
+<label>Template<select id="rt"><option value="t1">Clean</option><option value="t2">Classic</option></select></label>
+<button type="button" class="btn" id="pr">Save as PDF (print)</button>
+</form>
+<div id="rv" class="t1" aria-live="polite"></div>
+</div></div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>Stories (illustrative samples)</h2>
+<div class="grid">
+<div class="card"><h3>Meena, Mysuru</h3><p>Finished a tailoring course and now stitches school uniforms from home.</p></div>
+<div class="card"><h3>Arjun, Gorakhpur</h3><p>Completed an electrician apprenticeship and joined a local power contractor.</p></div>
+<div class="card"><h3>Lakshmi, Madurai</h3><p>Learned data entry online for free and got her first paid internship.</p></div>
+</div></div></section>
+
+<section class="sec" id="about"><div class="wrap">
+<h2>About and impact</h2>
+<p style="max-width:70ch">Udaan SIET is a VTU Community/Societal Project from SIET. It tackles youth unemployment and the gap between education and employability by making official, free and safe opportunities easy to find in every state and union territory.</p>
+<p><span class="b">SDG 4 Quality education</span><span class="b">SDG 8 Decent work</span><span class="b">SDG 10 Reduced inequalities</span><span class="b">SDG 11 Sustainable communities</span></p>
+<p class="m">Listings here are sample data. The full project connects to official sources (NCS, NAPS, PM Internship, AICTE, data.gov.in) through its ingestion layer.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><p>© Udaan SIET, a VTU Community/Societal Project. Youth never pay.</p>
+<button data-l="contact">Contact</button><button data-l="privacy">Privacy</button><button data-l="terms">Terms</button><button data-l="access">Accessibility</button></div></footer>
+<dialog id="dlg"><div id="dc"></div><p><button class="btn" onclick="dlg.close()">Close</button></p></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),dlg=$("#dlg");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600)};
+const I18={en:{nf:"Find opportunities",ns:"Schemes",nu:"For you",nr:"Resume",na:"About",warn:"Never pay money for a job. Genuine opportunities for youth are free.",h1:"Find a skill, an internship, a first step – near you. Free.",go:"Search",near:"Near me",ph:"Skill, district or pincode"},
+hi:{nf:"अवसर खोजें",ns:"योजनाएँ",nu:"आपके लिए",nr:"रिज़्यूमे",na:"परिचय",warn:"नौकरी के लिए कभी पैसे न दें। युवाओं के लिए असली अवसर मुफ़्त होते हैं।",h1:"अपने पास कौशल प्रशिक्षण, इंटर्नशिप और पहला मौका खोजें – मुफ़्त।",go:"खोजें",near:"मेरे पास",ph:"कौशल, ज़िला या पिनकोड"},
+kn:{nf:"ಅವಕಾಶಗಳನ್ನು ಹುಡುಕಿ",ns:"ಯೋಜನೆಗಳು",nu:"ನಿಮಗಾಗಿ",nr:"ರೆಸ್ಯೂಮೆ",na:"ಬಗ್ಗೆ",warn:"ಉದ್ಯೋಗಕ್ಕಾಗಿ ಎಂದಿಗೂ ಹಣ ಪಾವತಿಸಬೇಡಿ. ಯುವಕರಿಗೆ ನಿಜವಾದ ಅವಕಾಶಗಳು ಉಚಿತ.",h1:"ನಿಮ್ಮ ಹತ್ತಿರದ ಕೌಶಲ್ಯ ತರಬೇತಿ, ಇಂಟರ್ನ್‌ಶಿಪ್ ಮತ್ತು ಮೊದಲ ಅವಕಾಶವನ್ನು ಹುಡುಕಿ – ಉಚಿತ.",go:"ಹುಡುಕಿ",near:"ನನ್ನ ಹತ್ತಿರ",ph:"ಕೌಶಲ್ಯ, ಜಿಲ್ಲೆ ಅಥವಾ ಪಿನ್‌ಕೋಡ್"}};
+function setLang(l){document.documentElement.lang=l;document.querySelectorAll("[data-i]").forEach(e=>e.textContent=I18[l][e.dataset.i]);document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=I18[l][e.dataset.ph]);sv("ul",l)}
+const ST=`LA|Ladakh|0|2|34.2|77.6;JK|Jammu & Kashmir|0|3|33.8|75.0;CH|Chandigarh|1|1|30.7|76.8;PB|Punjab|1|2|31.0|75.3;HP|Himachal Pradesh|1|3|31.9|77.2;UK|Uttarakhand|1|4|30.1|79.0;RJ|Rajasthan|2|1|26.6|73.8;HR|Haryana|2|2|29.1|76.1;DL|Delhi|2|3|28.6|77.2;UP|Uttar Pradesh|2|4|26.8|80.9;BR|Bihar|2|5|25.6|85.1;SK|Sikkim|2|6|27.5|88.5;AR|Arunachal Pradesh|2|7|28.2|94.7;GJ|Gujarat|3|1|22.7|71.6;MP|Madhya Pradesh|3|3|23.5|78.0;CG|Chhattisgarh|3|4|21.3|81.8;JH|Jharkhand|3|5|23.6|85.3;WB|West Bengal|3|6|23.0|87.9;AS|Assam|3|7|26.2|92.9;NL|Nagaland|3|8|26.0|94.6;DD|Dadra & Nagar Haveli and Daman & Diu|4|0|20.4|72.9;MH|Maharashtra|4|2|19.7|75.7;TG|Telangana|4|3|17.9|79.1;OD|Odisha|4|4|20.5|84.4;ML|Meghalaya|4|7|25.5|91.4;MN|Manipur|4|8|24.8|93.9;GA|Goa|5|2|15.4|74.0;KA|Karnataka|5|3|15.3|75.7;AP|Andhra Pradesh|5|4|15.9|79.7;TR|Tripura|5|7|23.9|91.7;MZ|Mizoram|5|8|23.2|92.8;LD|Lakshadweep|6|1|10.6|72.6;KL|Kerala|6|3|10.5|76.3;TN|Tamil Nadu|6|4|11.1|78.7;PY|Puducherry|6|5|11.9|79.8;AN|Andaman & Nicobar|7|7|11.7|92.7`.split(";").map(r=>{const a=r.split("|");return{c:a[0],n:a[1],r:+a[2],k:+a[3],lat:+a[4],lng:+a[5]}});
+const SN=Object.fromEntries(ST.map(s=>[s.c,s.n]));
+const TL={INTERNSHIP:"Internship",APPRENTICESHIP:"Apprenticeship",TRAINING:"Skill training",COURSE:"Free online course"};
+const DOM=[["Electrician","APPRENTICESHIP","Wiring,Safety,Circuit reading"],["Web Development","INTERNSHIP","HTML,CSS,JavaScript"],["Retail Sales","TRAINING","Communication,Billing,Customer service"],["Tailoring and Apparel","TRAINING","Stitching,Pattern making,Quality checks"],["Data Entry and Office","INTERNSHIP","Typing,Excel,Email"],["Agri-Tech","INTERNSHIP","Soil testing,Drip irrigation,Farm records"],["Healthcare Assistant","TRAINING","First aid,Patient care,Hygiene"],["Solar Technician","APPRENTICESHIP","Panel installation,Electrical safety,Maintenance"],["Digital Marketing","COURSE","Social media,Content writing,Analytics"],["Hospitality","TRAINING","Front desk,Food safety,Communication"]].map(d=>({n:d[0],t:d[1],sk:d[2].split(",")}));
+const REMOTE=["Web Development","Data Entry and Office","Digital Marketing"];
+const SRC={INTERNSHIP:[["PM Internship Scheme","https://pminternship.mca.gov.in"],["AICTE Internship Portal","https://internship.aicte-india.org"]],APPRENTICESHIP:[["Apprenticeship India (NAPS)","https://apprenticeshipindia.gov.in"]],TRAINING:[["Skill India Digital Hub (PMKVY)","https://www.skillindiadigital.gov.in"],["State skill mission","https://www.skillindiadigital.gov.in"]],COURSE:[["SWAYAM / NSDC e-Skill India","https://swayam.gov.in"]]};
+const risk=t=>Math.min(100,[/registration\s*fee/i,/security\s*deposit/i,/processing\s*fee/i,/pay\s*(rs|₹)/i].filter(p=>p.test(t)).length*35);
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const OPP=[];
+ST.forEach((s,si)=>{for(let i=0;i<15;i++){const d=DOM[(i+si)%DOM.length],bad=(i+si)%13==0,src=SRC[d.t][i%SRC[d.t].length];
+const desc=`Sample ${d.n.toLowerCase()} opportunity in ${s.n}. Learn ${d.sk.join(", ").toLowerCase()} with hands-on practice.`+(bad?" Candidates must pay a registration fee of ₹500 to confirm a seat.":"");
+const rk=risk(desc);
+OPP.push({id:OPP.length,t:`${d.n} ${TL[d.t].toLowerCase()}`,d,st:s.c,type:d.t,mode:REMOTE.includes(d.n)?"ONLINE":i%5==0?"HYBRID":"OFFLINE",
+stipend:d.t=="INTERNSHIP"?3000+Math.floor(rnd()*8)*1000:d.t=="APPRENTICESHIP"?7000+Math.floor(rnd()*5)*1000:0,cost:bad?500:0,wk:4+Math.floor(rnd()*20),
+women:i%4==0,pwd:i%6==0,rural:i%3==0,desc,src:src[0],url:src[1],rk,ver:rk==0&&i%7!=3,date:Date.now()-(1+Math.floor(rnd()*30))*864e5})}});
+const F={q:"",st:"",type:"",mode:"",sort:"new",chips:new Set(),n:12,geo:null};
+const CH={free:["Free",o=>o.cost==0],stipend:["Stipend",o=>o.stipend>0],remote:["Remote",o=>o.mode=="ONLINE"],women:["Women",o=>o.women],pwd:["Differently-abled",o=>o.pwd],rural:["Rural",o=>o.rural]};
+const saved=new Set(ld("us",[]));
+function list(all){const q=F.q.toLowerCase();let r=OPP.filter(o=>(all||!F.st||o.st==F.st)&&(!F.type||o.type==F.type)&&(!F.mode||o.mode==F.mode)&&(!q||(o.t+" "+o.desc+" "+SN[o.st]).toLowerCase().includes(q))&&[...F.chips].every(k=>CH[k][1](o)));
+if(!all){const dist=o=>{const s=ST.find(x=>x.c==o.st);return (s.lat-F.geo[0])**2+(s.lng-F.geo[1])**2};
+r.sort(F.sort=="stip"?(a,b)=>b.stipend-a.stipend:F.sort=="near"&&F.geo?(a,b)=>dist(a)-dist(b):(a,b)=>b.date-a.date)}return r}
+const mode=m=>({ONLINE:"Online",OFFLINE:"In person",HYBRID:"Hybrid"}[m]);
+const card=o=>`<article class="card"><h3>${o.t}</h3><div><span class="b ${o.ver?"ok":""}">${o.ver?"✓ Verified":"Not yet verified"}</span><span class="b ${o.rk?"bad":"ok"}">Scam risk: ${o.rk>=70?"High":o.rk?"Medium":"Low"}</span><span class="b">Sample data</span></div>
+<p class="m"><span>${SN[o.st]}</span><span>${mode(o.mode)}</span><span>${o.cost?"₹"+o.cost+" fee":"Free"}</span><span>${o.stipend?"₹"+o.stipend.toLocaleString("en-IN")+"/month":"No stipend"}</span><span>${o.wk} weeks</span></p>
+<p class="m"><span>Source: ${o.src}</span><span>Last verified: ${new Date(o.date).toLocaleDateString("en-IN")}</span></p>
+<div class="row"><button class="btn" data-d="${o.id}">Details</button><button class="btn ghost" style="color:var(--fg)" data-s="${o.id}" aria-pressed="${saved.has(o.id)}">${saved.has(o.id)?"Saved":"Save"}</button></div></article>`;
+function render(){const all=list(true),res=list(false),cnt={};all.forEach(o=>cnt[o.st]=(cnt[o.st]||0)+1);const mx=Math.max(1,...Object.values(cnt));
+$("#map").innerHTML=ST.map(s=>{const c=cnt[s.c]||0,i=c/mx;return `<button class="tile${i>.55?" hot":""}${F.st==s.c?" on":""}" style="grid-row:${s.r+1};grid-column:${s.k+1};--i:${i}" data-st="${s.c}" aria-pressed="${F.st==s.c}" aria-label="${s.n}: ${c} listings" title="${s.n}: ${c}">${s.c}</button>`}).join("");
+$("#st").value=F.st;$("#cnt").textContent=`${res.length} listings${F.st?" in "+SN[F.st]:" across India"}`;
+$("#list").innerHTML=res.slice(0,F.n).map(card).join("")||"<p>No matches. Remove a filter or pick another state.</p>";$("#more").style.display=res.length>F.n?"":"none";
+document.querySelectorAll("#chips .chip").forEach(b=>b.setAttribute("aria-pressed",F.chips.has(b.dataset.k)))}
+const stOpts='<option value="">All India</option>'+ST.map(s=>`<option value="${s.c}">${s.n}</option>`).join("");
+$("#st").innerHTML=stOpts;$("#rs").innerHTML=stOpts;
+$("#ty").innerHTML+=Object.entries(TL).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("#in").innerHTML='<option value="">Any</option>'+DOM.map(d=>`<option>${d.n}</option>`).join("");
+$("#chips").innerHTML=Object.entries(CH).map(([k,v])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="false">${v[0]}</button>`).join("");
+$("#stats").innerHTML=[[OPP.length,"sample listings"],[ST.length,"states and UTs"],[OPP.filter(o=>o.cost==0).length,"free to join"],[OPP.filter(o=>o.rk).length,"flagged for fees"]].map(a=>`<div class="stat"><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
+$("#chips").onclick=e=>{const k=e.target.dataset.k;if(!k)return;F.chips.has(k)?F.chips.delete(k):F.chips.add(k);F.n=12;render()};
+$("#map").onclick=e=>{const c=e.target.dataset.st;if(!c)return;F.st=F.st==c?"":c;F.n=12;render();$("#finder").scrollIntoView({behavior:"smooth"})};
+$("#st").onchange=e=>{F.st=e.target.value;F.n=12;render()};
+$("#ty").onchange=e=>{F.type=e.target.value;F.n=12;render()};$("#mo").onchange=e=>{F.mode=e.target.value;F.n=12;render()};$("#so").onchange=e=>{F.sort=e.target.value;if(F.sort=="near"&&!F.geo)near();render()};
+$("#more").onclick=()=>{F.n+=12;render()};
+$("#sf").onsubmit=e=>{e.preventDefault();const v=$("#q").value.trim();if(/^\d{6}$/.test(v)){toast("Pincode search needs the live database. Showing all listings.");F.q=""}else F.q=v;F.n=12;render();$("#finder").scrollIntoView({behavior:"smooth"})};
+function near(){if(!navigator.geolocation)return toast("Location is not available. Pick your state instead.");navigator.geolocation.getCurrentPosition(p=>{F.geo=[p.coords.latitude,p.coords.longitude];const s=ST.reduce((a,b)=>((b.lat-F.geo[0])**2+(b.lng-F.geo[1])**2<(a.lat-F.geo[0])**2+(a.lng-F.geo[1])**2)?b:a);F.st=s.c;F.sort="near";$("#so").value="near";render()},()=>toast("Location was not shared. Pick your state instead."))}
+$("#near").onclick=near;
+$("#mic").onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast("Voice search is not supported in this browser.");const r=new R();r.lang=document.documentElement.lang=="hi"?"hi-IN":document.documentElement.lang=="kn"?"kn-IN":"en-IN";r.onresult=e=>{$("#q").value=e.results[0][0].transcript;$("#sf").requestSubmit()};r.start()};
+const detail=id=>{const o=OPP[id];$("#dc").innerHTML=`<h3>${o.t}</h3><p>${o.desc}</p>${o.rk?'<p class="b bad" style="border-radius:8px">This listing asks for money. Genuine opportunities for youth are free. Do not pay, and report it.</p>':""}<p class="m"><span>Source: ${o.src}</span><span>Last verified: ${new Date(o.date).toLocaleDateString("en-IN")}</span></p><p>Sample data. The Apply button opens the official portal’s home page.</p><p><a class="btn sf2" style="display:inline-block;text-decoration:none" href="${o.url}" target="_blank" rel="noopener">Apply on official site</a> <button class="btn ghost" style="color:var(--fg)" id="rp">Report this listing</button></p>`;
+$("#rp").onclick=()=>{const r=ld("ur",[]);r.push({id,at:Date.now()});sv("ur",r);toast("Reported. Thank you.")};dlg.showModal()};
+$("#list").onclick=e=>{const d=e.target.dataset.d,s=e.target.dataset.s;if(d)detail(+d);if(s){const i=+s;saved.has(i)?saved.delete(i):saved.add(i);sv("us",[...saved]);render()}};
+$("#sch").innerHTML=[["PM Internship Scheme","Paid 12-month internships in companies for young people aged 21 to 24 who are not in full-time study or work (pilot terms).","ID proof, bank account, education certificates","Company certificate and a monthly stipend","https://pminternship.mca.gov.in"],["PMKVY (Skill India)","Free short, job-focused training at approved centres, followed by an assessment.","ID proof, bank details, education proof","NSQF-aligned certificate","https://www.skillindiadigital.gov.in"],["Apprenticeship India (NAPS)","Learn on the job with an employer and earn a stipend. Government shares part of the stipend cost.","Aadhaar, education or ITI certificate, bank account","National Apprenticeship Certificate","https://apprenticeshipindia.gov.in"],["ITI trade courses","Trades such as electrician, fitter and welder at government and private ITIs.","Education certificate for the trade, ID, photographs","National Trade Certificate","https://dgt.gov.in"],["AICTE internships","Internships for students of AICTE-approved institutions.","College ID, resume","Internship completion certificate","https://internship.aicte-india.org"],["SWAYAM and NPTEL","Free online courses from Indian institutions. Learning is free.","Email or phone number","Certificate after an optional paid proctored exam","https://swayam.gov.in"]].map(s=>`<article class="card"><h3>${s[0]}</h3><p>${s[1]}</p><p class="m"><span>Documents: ${s[2]}</span></p><p class="m"><span>Certification: ${s[3]}</span></p><p style="margin-top:auto"><a href="${s[4]}" target="_blank" rel="noopener">Official page</a></p></article>`).join("");
+$("#rf").onsubmit=e=>{e.preventDefault();const mine=$("#sk").value.toLowerCase().split(",").map(x=>x.trim()).filter(Boolean),it=$("#in").value,rs=$("#rs").value,fr=$("#fr").checked;
+const sc=o=>{const have=o.d.sk.filter(k=>mine.some(m=>k.toLowerCase().includes(m)||m.includes(k.toLowerCase())));return{o,have,s:(it==o.d.n?40:0)+have.length*10+(rs&&o.st==rs?25:0)+(o.cost==0?10:0)+(o.stipend?5:0)+(o.ver?5:0)-(o.rk?20:0)}};
+const top=OPP.filter(o=>!fr||o.cost==0).map(sc).sort((a,b)=>b.s-a.s).slice(0,5);if(!top.length)return;const gap=top[0].o.d.sk.filter(k=>!top[0].have.includes(k));
+$("#rr").innerHTML=`<div class="grid">${top.map(t=>card(t.o).replace("<h3>",`<h3>Match ${t.s}: `)).join("")}</div><div class="card" style="margin-top:16px"><h3>Skill gap for ${top[0].o.d.n}</h3><p>${gap.length?"To build: "+gap.join(", ")+".":"You already cover the core skills."}</p><h3>Your roadmap</h3><ol><li>Practise ${gap.slice(0,2).join(" and ")||"your core skills"} using a free course on SWAYAM or Skill India Digital Hub.</li><li>Make a one-page resume below.</li><li>Apply to three verified listings on their official pages.</li></ol></div>`;
+$("#rr").onclick=$("#list").onclick};
+const rv=()=>{const v=i=>esc($(i).value);$("#rv").className=$("#rt").value;$("#rv").innerHTML=`<h2 style="color:#1E2A78;margin:0">${v("#rn")||"Your name"}</h2><p>${v("#rc")||"Phone and email"}</p><h4>Education</h4><p>${v("#re")||"Add your education"}</p><h4>Skills</h4><p>${v("#rk")||"Add your skills"}</p><h4>Projects and experience</h4><p style="white-space:pre-wrap">${v("#rx")||"Add what you have built or done"}</p>`};
+$("#cf").oninput=rv;rv();$("#pr").onclick=()=>print();
+const LG={contact:["Contact","Write to us at udaan.siet@example.com (replace with your project email)."],privacy:["Privacy (DPDP Act 2023)","This page keeps your choices only in your browser. We collect nothing, sell nothing, and ask for consent before any future data is stored. You can export or delete your saved data here.",'<button class="btn" id="ex">Export my data</button> <button class="btn ghost" style="color:var(--fg)" id="de">Delete my data</button>'],terms:["Terms","Listings are informational and may be sample data. Always confirm on the official page. Never pay for a job."],access:["Accessibility","This page supports keyboard use, screen readers, adjustable text size, high contrast, dark mode and voice search where the browser allows."]};
+document.querySelector("footer").onclick=e=>{const k=e.target.dataset.l;if(!k)return;const l=LG[k];$("#dc").innerHTML=`<h3>${l[0]}</h3><p>${l[1]}</p>${l[2]||""}`;dlg.showModal();if(k=="privacy"){$("#ex").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({saved:[...saved],reports:ld("ur",[])})],{type:"application/json"}));a.download="my-udaan-data.json";a.click()};$("#de").onclick=()=>{try{localStorage.clear()}catch(e){}saved.clear();render();toast("Your saved data was deleted.")}}};
+let fs=ld("fs",100);const af=()=>{document.documentElement.style.fontSize=fs+"%";sv("fs",fs)};af();
+$("#tp").onclick=()=>{fs=Math.min(150,fs+10);af()};$("#tm").onclick=()=>{fs=Math.max(80,fs-10);af()};
+const tg=(id,cls)=>{const b=$(id),on=ld(cls,cls=="dark"&&matchMedia("(prefers-color-scheme:dark)").matches);document.body.classList.toggle(cls,on);b.setAttribute("aria-pressed",on);b.onclick=()=>{const n=!document.body.classList.contains(cls);document.body.classList.toggle(cls,n);b.setAttribute("aria-pressed",n);sv(cls,n)}};tg("#hc","hc");tg("#dk","dark");
+$("#lang").onchange=e=>setLang(e.target.value);const ul=ld("ul","en");$("#lang").value=ul;setLang(ul);
+$("#list").innerHTML='<div class="sk"></div>'.repeat(3);setTimeout(render,250);
+</script>
+</body>
+</html>
